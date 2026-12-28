@@ -3,47 +3,82 @@ const studentTab = document.getElementById('type-student');
 const employeeTab = document.getElementById('type-employee');
 const loginId = document.getElementById('login_id');
 const loginIdLabel = document.getElementById('login-id-label');
-const loginIdHint = document.getElementById('login-id-hint');
 const password = document.getElementById('password');
-const errorBox = document.getElementById('form-error');
+const loginIdError = document.getElementById('login-id-error');
+const passwordError = document.getElementById('password-error');
+const formError = document.getElementById('form-error');
 
 // Students log in with an AIUB ID(XX-XXXXX-X), employees with a username.
 function showSelectedType() {
     loginIdLabel.textContent = studentTab.checked ? 'AIUB student ID' : 'Username';
-    loginIdHint.hidden = !studentTab.checked;
+    loginId.placeholder = studentTab.checked ? '22-12345-1' : 'farhana@aiub.edu';
 }
 
 function changeType() {
     showSelectedType();
     loginId.value = '';
     password.value = '';
-    errorBox.textContent = '';
+    loginIdError.textContent = '';
+    passwordError.textContent = '';
+    formError.textContent = '';
 }
 
 studentTab.addEventListener('change', changeType);
 employeeTab.addEventListener('change', changeType);
 showSelectedType();
 
-// Check the fields in the browser before the form goes to the server.
-form.addEventListener('submit', function (event) {
+// Each check returns an error message, or '' if the value is fine.
+function checkLoginId() {
     const id = loginId.value.trim();
-    let message = '';
-    let field = null;
 
     if (id === '') {
-        message = studentTab.checked ? 'Enter your AIUB student ID.' : 'Enter your username.';
-        field = loginId;
-    } else if (studentTab.checked && !/^\d{2}-\d{5}-\d$/.test(id)) {
-        message = 'Student ID must look like 22-12345-1.';
-        field = loginId;
-    } else if (password.value === '') {
-        message = 'Enter your password.';
-        field = password;
+        return studentTab.checked ? 'Enter your AIUB student ID.' : 'Enter your username.';
     }
+    if (studentTab.checked && !/^\d{2}-\d{5}-\d$/.test(id)) {
+        return 'Student ID must look like 22-12345-1.';
+    }
+    if (employeeTab.checked && !/^[a-z0-9._-]+@aiub\.edu$/i.test(id)) {
+        return 'Username must look like farhana@aiub.edu.';
+    }
+    return '';
+}
 
-    if (field !== null) {
+function checkPassword() {
+    const strong = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{8,}$/;
+
+    if (password.value === '') return 'Enter your password.';
+    return strong.test(password.value) ? '' : 'Use 8 or more characters with an uppercase letter, a lowercase letter, a number and a special character.';
+}
+
+// Check both fields in the browser before the form goes to the server.
+form.addEventListener('submit', function (event) {
+    loginIdError.textContent = checkLoginId();
+    passwordError.textContent = checkPassword();
+    formError.textContent = '';
+
+    if (loginIdError.textContent !== '') {
         event.preventDefault(); // stop the form from being sent
-        errorBox.textContent = message;
-        field.focus();
+        loginId.focus();
+    } else if (passwordError.textContent !== '') {
+        event.preventDefault();
+        password.focus();
     }
+});
+
+// Show the error as soon as the user leaves a box.
+loginId.addEventListener('blur', function () {
+    loginIdError.textContent = checkLoginId();
+});
+
+password.addEventListener('blur', function () {
+    passwordError.textContent = checkPassword();
+});
+
+// Once an error is showing, update it while the user fixes the field.
+loginId.addEventListener('input', function () {
+    if (loginIdError.textContent !== '') loginIdError.textContent = checkLoginId();
+});
+
+password.addEventListener('input', function () {
+    if (passwordError.textContent !== '') passwordError.textContent = checkPassword();
 });
