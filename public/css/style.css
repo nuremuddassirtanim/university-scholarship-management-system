@@ -1,0 +1,232 @@
+@font-face {
+    font-family: "Public Sans";
+    src: url("../fonts/public-sans.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+/* Colours from the Figma design, used on every page */
+:root {
+    --ink: #0b1f3f;
+    --navy: #0d2d63;
+    --blue: #0b4da2;
+    --blue-dark: #093f86;
+    --blue-light: #e8effa;
+    --gold: #f8b71c;
+    --border: #8798b5;
+    --hint: #485b78;
+    --error: #b42318;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #ffffff;
+    color: var(--ink);
+    font-family: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+}
+
+/* Hidden on screen, but still read by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* Login page: photo on the left (60%), form on the right (40%) */
+.login-page {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    min-height: 100vh;
+}
+
+/* Navy tint on top of the campus photo. Plain navy shows if the photo is missing. */
+.hero {
+    padding: 48px 80px;
+    background:
+        linear-gradient(rgb(13 45 99 / 0.98), rgb(13 45 99 / 0.9) 32%, rgb(13 45 99 / 0.63) 50%, rgb(13 45 99 / 0) 68%),
+        var(--navy) url("../images/campus.jpg") center bottom / cover no-repeat;
+    color: #ffffff;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.headline {
+    margin-top: 56px;
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 68px;
+}
+
+.headline span {
+    color: var(--gold);
+}
+
+.tagline {
+    margin-top: 26px;
+    color: #d5e1f5;
+    font-size: 20px;
+    line-height: 28px;
+}
+
+.login-panel {
+    padding: 204px 24px 48px;
+}
+
+.login-form {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.login-form h1 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 47px;
+}
+
+/* Student / Employee switch: two radio buttons styled as tabs */
+.switch {
+    display: flex;
+    height: 48px;
+    margin: 25px 0 33px;
+    padding: 4px;
+    background: var(--blue-light);
+    border: 0;
+    border-radius: 8px;
+}
+
+.switch input {
+    position: absolute;
+    opacity: 0;
+}
+
+.switch label {
+    flex: 1;
+    border-radius: 6px;
+    font-weight: 600;
+    line-height: 40px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.switch input:checked + label {
+    background: var(--blue);
+    color: #ffffff;
+}
+
+/* Light example text inside an empty box */
+.field input::placeholder {
+    color: var(--hint);
+    opacity: 0.6;
+}
+
+/* Error message, shown under the box it belongs to */
+.error {
+    margin-top: 8px;
+    color: var(--error);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.error:empty {
+    display: none;
+}
+
+/* Red line around a box that has an error */
+.field:has(.error:not(:empty)) input {
+    border-color: var(--error);
+    box-shadow: 0 0 0 1px var(--error);
+}
+
+.field {
+    margin-bottom: 28px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+.field input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--ink);
+    font: inherit;
+}
+
+.login-form button {
+    width: 100%;
+    height: 48px;
+    margin-top: 4px;
+    background: var(--blue);
+    border: 0;
+    border-radius: 6px;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-form button:hover {
+    background: var(--blue-dark);
+}
+
+.field input:focus-visible,
+.login-form button:focus-visible,
+.switch input:focus-visible + label {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
+/* Small screens: photo on top, form below */
+@media (max-width: 900px) {
+    .login-page {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    /* The text covers the whole photo here, so the tint stays dark to the bottom */
+    .hero {
+        padding: 24px;
+        background-image:
+            linear-gradient(rgb(13 45 99 / 0.95), rgb(13 45 99 / 0.75)),
+            url("../images/campus.jpg");
+    }
+
+    .headline {
+        margin-top: 32px;
+        font-size: 36px;
+        line-height: 42px;
+    }
+
+    .tagline {
+        margin-top: 16px;
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .login-panel {
+        padding-top: 40px;
+    }
+}
