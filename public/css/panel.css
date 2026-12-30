@@ -293,6 +293,96 @@
     white-space: nowrap;
 }
 
+/* White button with a blue border */
+.button-outline {
+    padding: 10px 20px;
+    background: #ffffff;
+    border: 1px solid #a9bcd9;
+    color: var(--blue);
+}
+
+.button-outline:hover {
+    background: var(--blue-light);
+}
+
+/* Scholarships page: category filter */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.filters a {
+    padding: 11px 18px;
+    background: #ffffff;
+    border-radius: 6px;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 22px;
+    text-decoration: none;
+}
+
+.filters a:hover {
+    background: var(--blue-light);
+}
+
+.filters a[aria-current] {
+    background: var(--blue);
+    color: #ffffff;
+}
+
+/* Light blue message box */
+.note {
+    margin-bottom: 28px;
+    padding: 14px 16px;
+    background: var(--blue-light);
+    border-radius: 6px;
+    color: var(--navy);
+    line-height: 23px;
+}
+
+/* One scholarship: name, three rules, waiver, button */
+.scholarship {
+    display: grid;
+    grid-template-columns: 403fr 115fr 115fr 115fr 110fr 84px;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 16px;
+    padding: 24px 28px;
+}
+
+.scholarship h2 {
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.scholarship h2 + p {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.rule,
+.waiver {
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.rule strong,
+.waiver strong {
+    display: block;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 22px;
+}
+
+.waiver strong {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 29px;
+}
+
 /* Small screens */
 @media (max-width: 900px) {
     .topbar {
@@ -358,5 +448,21 @@
         right: auto;
         width: 3px;
         height: auto;
+    }
+
+    /* Name on its own line, then the rules in two columns */
+    .scholarship {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .scholarship > :first-child {
+        grid-column: 1 / -1;
+    }
+
+    .scholarship .button {
+        align-self: end;
+        text-align: center;
     }
 }
