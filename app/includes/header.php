@@ -3,7 +3,8 @@
 //   $pageTitle  text for the browser tab
 //   $menu       file name => text of each menu link
 //   $userName, $userInfo  shown on the right side
-$currentPage = basename($_SERVER['SCRIPT_NAME']);
+//   $currentPage  optional: the menu link to mark, if the page has no link of its own
+$currentPage = $currentPage ?? basename($_SERVER['SCRIPT_NAME']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
