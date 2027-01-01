@@ -383,6 +383,110 @@
     line-height: 29px;
 }
 
+/* Apply page: wide card on the left, form on the right */
+.columns-form {
+    grid-template-columns: 740fr 396fr;
+}
+
+.next-steps {
+    margin-top: 28px;
+}
+
+.badge-green {
+    background: #e2f2e8;
+    color: #125a35;
+}
+
+.badge-red {
+    background: #fdecea;
+    color: var(--error);
+}
+
+/* Data table */
+.table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.table th,
+.table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+    line-height: 26px;
+    text-align: left;
+}
+
+.table thead th {
+    width: 22%;
+    padding: 12px 14px;
+    background: var(--page);
+    color: var(--text-soft);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+.table thead th:first-child {
+    width: 34%;
+}
+
+.table tbody th {
+    font-weight: 600;
+}
+
+.table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+.table .badge {
+    display: inline-block;
+    vertical-align: top;
+}
+
+/* Checkbox and buttons under the application details */
+.confirm {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.confirm input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--blue);
+}
+
+.apply-form .button {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+button.button {
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    line-height: 22px;
+    cursor: pointer;
+}
+
+button.button:disabled {
+    background: var(--border);
+    cursor: not-allowed;
+}
+
+.panel button:focus-visible,
+.confirm input:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
+
 /* Small screens */
 @media (max-width: 900px) {
     .topbar {
@@ -464,5 +568,12 @@
     .scholarship .button {
         align-self: end;
         text-align: center;
+    }
+
+    .table th,
+    .table td,
+    .table thead th {
+        padding-left: 6px;
+        padding-right: 6px;
     }
 }
