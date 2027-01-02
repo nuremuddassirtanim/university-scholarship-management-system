@@ -487,6 +487,79 @@ button.button:disabled {
     outline-offset: 2px;
 }
 
+/* My applications page: history on the left, award on the right */
+.columns-history {
+    grid-template-columns: 760fr 376fr;
+}
+
+.table .number {
+    text-align: right;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+/* One step of the history: date, text, badge */
+.history {
+    margin-top: 20px;
+    list-style: none;
+}
+
+.history li {
+    display: grid;
+    grid-template-columns: 110px 1fr auto;
+    align-items: start;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.history h3 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.history p {
+    margin-top: 4px;
+}
+
+.history-date,
+.history .history-by {
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.history-date {
+    line-height: 22px;
+}
+
+.card .award-waiver {
+    margin-top: 20px;
+    color: var(--text-soft);
+    font-size: 16px;
+    line-height: 22px;
+}
+
+.award-waiver strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--ink);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 52px;
+}
+
+.details div:has(.badge) {
+    align-items: center;
+}
+
+.card .note {
+    margin: 20px 0 0;
+}
+
 /* Small screens */
 @media (max-width: 900px) {
     .topbar {
@@ -575,5 +648,20 @@ button.button:disabled {
     .table thead th {
         padding-left: 6px;
         padding-right: 6px;
+    }
+
+    /* A wide table scrolls sideways inside its card */
+    .table-scroll .table {
+        min-width: 760px;
+    }
+
+    /* The date goes above the text */
+    .history li {
+        grid-template-columns: 1fr auto;
+        gap: 4px 16px;
+    }
+
+    .history-date {
+        grid-column: 1 / -1;
     }
 }
